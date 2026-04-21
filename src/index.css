@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+@theme {
+  /* ЦВЕТА */
+  --color-primary: #3B4A3F;
+  --color-primary-hover: #4A5D4F;
+  --color-text-main: #1A1C1C;
+  --color-text-muted: #5F5F5F;
+  --color-text-disabled: #C3C3C3;
+  --color-bg-main: #F9F9F9;
+  --color-bg-section: #FFFFFF;
+  --color-border-main: #C3C8C2;
+  --color-border-focus: #454545;
+  --color-disabled: #EAEBEA;
+  --color-error: #D32F2F;
+
+  /* ОТСТУПЫ (Spacing) */
+  --spacing-xs: 4px;   /* Микро отступы, иконки */
+  --spacing-s: 8px;    /* Внутри input */
+  --spacing-m: 16px;   /* Кнопки, формы */
+  --spacing-l: 24px;   /* Внутри карточек */
+  --spacing-xl: 32px;  /* Между элементами */
+  --spacing-xxl: 64px; /* Между секциями */
+
+  /* СКРУГЛЕНИЯ (Border Radius) */
+  --radius-sm: 4px;    /* Кнопки, поля ввода */
+  --radius-md: 8px;    /* Карточки, контент */
+  --radius-lg: 32px;   /* Модальные окна, крупные блоки */
+  --radius-full: 999px;
+
+  /* ТИПОГРАФИКА (Размеры шрифтов) */
+  --text-h1: 48px;
+  --text-h2: 32px;
+  --text-h3: 24px;
+  --text-body: 16px;
+  --text-caption: 12px;
+  --text-mini: 8px;
+}
