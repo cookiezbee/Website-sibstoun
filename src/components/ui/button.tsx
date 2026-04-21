@@ -12,6 +12,7 @@ const buttonVariants = cva(
         primary: [
           'bg-primary text-bg-section',
           'py-m px-xl',
+          'font-medium',
           'hover:bg-primary-hover',
           'active:ring-2 active:ring-border-focus active:ring-offset-2',
           'disabled:bg-disabled disabled:text-text-disabled',
@@ -27,7 +28,7 @@ const buttonVariants = cva(
 
         ghost: [
           'bg-transparent text-primary border border-transparent',
-          'py-m px-xs',
+          'py-m',
           'hover:text-primary-hover',
           'active:no-underline active:text-primary',
           'disabled:text-disabled',

@@ -5,7 +5,7 @@ const activeLinkClasses = 'underline decoration-2 underline-offset-8 text-primar
 
 export function Header() {
   return (
-    <header className="w-full bg-bg-section shadow-sm border-b border-border-main">
+    <header className="w-full bg-bg-section shadow-[0_10px_32px_0_rgba(0,0,0,0.12)]">
       <div className="max-w-full mx-auto px-xxl py-l flex items-center justify-between">
         <h2 className="text-h2 font-extrabold text-primary">
           <Link to="/">СибСтоун</Link>
@@ -56,4 +56,3 @@ export function Header() {
     </header>
   )
 }
-
