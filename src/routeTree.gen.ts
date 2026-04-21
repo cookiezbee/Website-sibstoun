@@ -9,7 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TechRouteImport } from './routes/tech'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as MaterialsRouteImport } from './routes/materials'
 import { Route as LoginRouteImport } from './routes/login'
@@ -18,9 +18,9 @@ import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
-const TechRoute = TechRouteImport.update({
-  id: '/tech',
-  path: '/tech',
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -67,7 +67,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
-  '/tech': typeof TechRoute
+  '/products': typeof ProductsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +77,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
-  '/tech': typeof TechRoute
+  '/products': typeof ProductsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +88,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
-  '/tech': typeof TechRoute
+  '/products': typeof ProductsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +100,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/materials'
     | '/news'
-    | '/tech'
+    | '/products'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +110,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/materials'
     | '/news'
-    | '/tech'
+    | '/products'
   id:
     | '__root__'
     | '/'
@@ -120,7 +120,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/materials'
     | '/news'
-    | '/tech'
+    | '/products'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,16 +131,16 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MaterialsRoute: typeof MaterialsRoute
   NewsRoute: typeof NewsRoute
-  TechRoute: typeof TechRoute
+  ProductsRoute: typeof ProductsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tech': {
-      id: '/tech'
-      path: '/tech'
-      fullPath: '/tech'
-      preLoaderRoute: typeof TechRouteImport
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -203,7 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MaterialsRoute: MaterialsRoute,
   NewsRoute: NewsRoute,
-  TechRoute: TechRoute,
+  ProductsRoute: ProductsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '../ui/button'
 
+const activeLinkClasses = 'underline decoration-2 underline-offset-8 text-primary-hover' as const
+
 export function Header() {
   return (
     <header className="w-full bg-bg-section shadow-sm border-b border-border-main">
@@ -11,19 +13,39 @@ export function Header() {
 
         <nav className="flex items-end gap-l">
           <Button variant="ghost" asChild>
-            <Link to="/">Главная</Link>
+            <Link to="/" activeProps={{ className: activeLinkClasses }} activeOptions={{ exact: true }}>
+              Главная
+            </Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link to="/about">О компании</Link>
+            <Link to="/about" activeProps={{ className: activeLinkClasses }}>
+              О компании
+            </Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link to="/materials">Материалы</Link>
+            <Link to="/news" activeProps={{ className: activeLinkClasses }}>
+              Новости
+            </Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link to="/gallery">Галерея</Link>
+            <Link to="/gallery" activeProps={{ className: activeLinkClasses }}>
+              Галерея
+            </Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link to="/contacts">Контакты</Link>
+            <Link to="/materials" activeProps={{ className: activeLinkClasses }}>
+              Материалы
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/products" activeProps={{ className: activeLinkClasses }}>
+              Продукция
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link to="/contacts" activeProps={{ className: activeLinkClasses }}>
+              Контакты
+            </Link>
           </Button>
         </nav>
 

@@ -28,7 +28,7 @@ const buttonVariants = cva(
         ghost: [
           'bg-transparent text-primary border border-transparent',
           'py-m px-xs',
-          'hover:underline hover:decoration-2 hover:underline-offset-8 hover:text-primary-hover',
+          'hover:text-primary-hover',
           'active:no-underline active:text-primary',
           'disabled:text-disabled',
         ].join(' '),
