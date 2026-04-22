@@ -1,5 +1,6 @@
 import { createRoute } from '@tanstack/react-router'
 import { Route as RootRoute } from './__root'
+import { Hero } from '../components/sections/Hero'
 
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
@@ -10,9 +11,7 @@ export const Route = createRoute({
 function IndexPage() {
   return (
     <div>
-      <h1 className="mb-[var(--spacing-xl)] text-[length:var(--text-h1)] font-semibold leading-[1.1] tracking-[-0.02em]">
-        Главная
-      </h1>
+      <Hero />
     </div>
   )
 }

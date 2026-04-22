@@ -11,7 +11,7 @@ function RootLayout() {
     <div className="antialiased min-h-screen bg-bg-main text-text-main flex flex-col">
       <Header />
 
-      <main className="flex-1">
+      <main className="mt-xxl mb-xxl flex-1 flex flex-col gap-xxl">
         <Outlet />
       </main>
 
