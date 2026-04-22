@@ -38,4 +38,8 @@
   --text-body: 16px;
   --text-caption: 12px;
   --text-mini: 8px;
+
+  /* ТЕНИ (Shadows) */
+  --shadow-card: 0 4px 12px 0 rgba(0,0,0,0.07);
+  --shadow-modal: 0 10px 32px 0 rgba(0,0,0,0.12);
 }
