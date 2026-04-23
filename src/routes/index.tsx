@@ -3,6 +3,7 @@ import { Route as RootRoute } from './__root'
 import { Hero } from '../components/sections/Hero'
 import { WhyUs } from '../components/sections/WhyUs'
 import { MaterialsSection } from '../components/sections/MaterialsSection'
+import { NewsSection } from '../components/sections/NewsSection'
 import { ProductsGallerySection } from '../components/sections/ProductsGallerySection'
 
 export const Route = createRoute({
@@ -16,8 +17,9 @@ function IndexPage() {
     <div className="mt-xxl mb-xxl flex-1 flex flex-col gap-xxl">
       <Hero />
       <WhyUs />
-      <MaterialsSection />
       <ProductsGallerySection />
+      <MaterialsSection />
+      <NewsSection />
     </div>
   )
 }

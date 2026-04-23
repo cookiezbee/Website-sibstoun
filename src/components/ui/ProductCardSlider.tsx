@@ -10,7 +10,7 @@ export type ProductCardSliderProps = {
 }
 
 const ALT_TEXT =
-  'абстрактная текстура темно-зеленого или изумрудного камня с белыми прожилками'
+  'Изделие'
 
 export function ProductCardSlider({ images, category }: ProductCardSliderProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
