@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
-import heroImageUrl from '../../images/Hero.png'
+import { Button } from '../ui/Button'
 
-import { Button } from '../ui/button'
+import heroImageUrl from '../../images/Hero.png'
 import { ArrowRightIcon } from '../ui/icons/ArrowRightIcon'
 
 export function Hero() {

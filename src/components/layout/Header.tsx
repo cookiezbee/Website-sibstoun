@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Button } from '../ui/button'
+import { Button } from '../ui/Button'
 
 const activeLinkClasses = 'underline decoration-2 underline-offset-8 text-primary-hover' as const
 
