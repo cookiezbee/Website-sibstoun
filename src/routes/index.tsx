@@ -3,6 +3,7 @@ import { Route as RootRoute } from './__root'
 import { Hero } from '../components/sections/Hero'
 import { WhyUs } from '../components/sections/WhyUs'
 import { MaterialsSection } from '../components/sections/MaterialsSection'
+import { ProductsGallerySection } from '../components/sections/ProductsGallerySection'
 
 export const Route = createRoute({
   getParentRoute: () => RootRoute,
@@ -16,6 +17,7 @@ function IndexPage() {
       <Hero />
       <WhyUs />
       <MaterialsSection />
+      <ProductsGallerySection />
     </div>
   )
 }
