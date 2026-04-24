@@ -29,10 +29,10 @@ export function ProductCardSlider({ images, category }: ProductCardSliderProps) 
   }
 
   return (
-    <div className="shadow-card bg-bg-section rounded-md p-m">
+    <div className="shadow-card bg-bg-section rounded-md p-m border border-border-main">
       <div className="relative overflow-hidden rounded-md w-full aspect-square">
         <div
-          className="flex w-full h-full transition-transform duration-300 ease-in-out"
+          className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
         >
           {images.map((src, idx) => (

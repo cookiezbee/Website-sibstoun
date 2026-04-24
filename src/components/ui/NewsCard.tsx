@@ -8,7 +8,7 @@ export type NewsCardProps = {
 
 export function NewsCard({ date, title, description }: NewsCardProps) {
   return (
-    <article className="bg-bg-section rounded-md overflow-hidden shadow-card flex flex-col h-full">
+    <article className="bg-bg-section rounded-md overflow-hidden shadow-card flex flex-col h-full border border-border-main">
       <img
         src="/src/images/news/News.jpg"
         alt={title}
