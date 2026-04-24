@@ -1,19 +1,27 @@
 import { useMemo, useState } from 'react'
+import type React from 'react'
 import { Link } from '@tanstack/react-router'
+import { useMutation } from '@tanstack/react-query'
 import { useForm, Controller } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { IMaskMixin } from 'react-imask'
 
 import { Input } from '../ui/Input'
+import type { InputProps } from '../ui/Input'
 import { Checkbox } from '../ui/Checkbox'
 import { Button } from '../ui/Button'
+import { Modal } from '../ui/Modal'
 
 import heroImageUrl from '../../images/Hero.png'
+import { submitContactForm } from '../../lib/api'
 
-// Создаем обертку для инпута, которая добавляет ему логику маски.
-// Используем any для props, чтобы избежать конфликтов типов с вашими кастомными полями.
-const MaskedInput = IMaskMixin(({ inputRef, ...props }: any) => (
+type MaskedInputProps = InputProps &
+  Record<string, unknown> & {
+    inputRef?: React.Ref<HTMLInputElement>
+  }
+
+const MaskedInput = IMaskMixin(({ inputRef, ...props }: MaskedInputProps) => (
   <Input {...props} ref={inputRef} />
 ))
 
@@ -73,6 +81,7 @@ export function ContactSection() {
     [],
   )
 
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
   const [nameFocused, setNameFocused] = useState(false)
   const [phoneFocused, setPhoneFocused] = useState(false)
 
@@ -80,11 +89,20 @@ export function ContactSection() {
     register,
     control, // Обязательно достаем control для Controller
     handleSubmit,
+    reset,
     formState: { errors, isValid, touchedFields },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     mode: 'onChange',
     defaultValues,
+  })
+
+  const mutation = useMutation({
+    mutationFn: submitContactForm,
+    onSuccess: () => {
+      reset()
+      setIsSuccessModalOpen(true)
+    },
   })
 
   const { onBlur: nameOnBlur, ...nameField } = register('name')
@@ -99,7 +117,9 @@ export function ContactSection() {
   )
   const phoneShowHint = Boolean(phoneFocused && errors.phone && !phoneShowError)
 
-  const onSubmit = (_values: ContactFormValues) => {}
+  const onSubmit = (values: ContactFormValues) => {
+    mutation.mutate({ name: values.name, phone: values.phone })
+  }
 
   return (
     <section className="w-full bg-bg-section">
@@ -138,10 +158,8 @@ export function ContactSection() {
                 <MaskedInput
                   mask="+7 (000) 000-00-00"
                   value={value}
-                  unmask={false} // Передаем значение со скобками
-                  onAccept={(val: string) => onChange(val)} // Обновляем состояние react-hook-form
-                  
-                  // Пропсы для вашего кастомного Input
+                  unmask={false}
+                  onAccept={(val: string) => onChange(val)}
                   label="НОМЕР ТЕЛЕФОНА"
                   placeholder="+7 (___) ___-__-__"
                   inputMode="tel"
@@ -149,7 +167,7 @@ export function ContactSection() {
                   hint={phoneShowHint ? errors.phone?.message : undefined}
                   onFocus={() => setPhoneFocused(true)}
                   onBlur={() => {
-                    onBlur() // Вызов onBlur из react-hook-form
+                    onBlur()
                     setPhoneFocused(false)
                   }}
                 />
@@ -176,10 +194,16 @@ export function ContactSection() {
               type="submit"
               variant="primary"
               className="w-full mt-s"
-              disabled={!isValid}
+              disabled={!isValid || mutation.isPending}
             >
-              ОТПРАВИТЬ
+              {mutation.isPending ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ'}
             </Button>
+
+            {mutation.isError ? (
+              <p className="text-caption text-error mt-s">
+                Произошла ошибка при отправке. Попробуйте позже.
+              </p>
+            ) : null}
           </form>
         </div>
 
@@ -191,6 +215,19 @@ export function ContactSection() {
           />
         </div>
       </div>
+
+      <Modal
+        isOpen={isSuccessModalOpen}
+        onClose={() => setIsSuccessModalOpen(false)}
+      >
+        <h3 className="text-h3 font-semibold text-primary mb-s">
+          Спасибо за заявку!
+        </h3>
+        <p className="text-body text-text-muted">
+          Ваши данные успешно отправлены. Наши эксперты свяжутся с вами в ближайшее
+          время.
+        </p>
+      </Modal>
     </section>
   )
 }

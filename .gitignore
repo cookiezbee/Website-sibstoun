@@ -25,3 +25,12 @@ dist-ssr
 
 .cursorrules
 .cursor/
+/src/generated/prisma
+
+# SQLite & Prisma
+prisma/*.db
+prisma/*.db-journal
+.env
+
+# TanStack Router
+.tanstack/

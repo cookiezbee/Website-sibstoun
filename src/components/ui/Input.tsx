@@ -6,7 +6,6 @@ export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string
   error?: string
-  /** Подсказка под полем (обычный цвет); не показывается, если передан `error`. */
   hint?: string
 }
 
