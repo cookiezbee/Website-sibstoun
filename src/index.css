@@ -18,12 +18,12 @@
   --color-error: #D32F2F;
 
   /* ОТСТУПЫ (Spacing) */
-  --spacing-xs: 4px;   /* Микро отступы, иконки */
-  --spacing-s: 8px;    /* Внутри input */
-  --spacing-m: 16px;   /* Кнопки, формы */
-  --spacing-l: 24px;   /* Внутри карточек */
-  --spacing-xl: 32px;  /* Между элементами */
-  --spacing-xxl: 64px; /* Между секциями */
+  --spacing-xs: 4px; /* Микро отступы, иконки */
+  --spacing-s: clamp(6px, calc(5.2958px + 0.1878vw), 8px); /* Внутри input */
+  --spacing-m: clamp(12px, calc(10.5915px + 0.3756vw), 16px); /* Кнопки, формы */
+  --spacing-l: clamp(16px, calc(13.1831px + 0.7512vw), 24px); /* Внутри карточек */
+  --spacing-xl: clamp(20px, calc(15.7746px + 1.1268vw), 32px); /* Между элементами */
+  --spacing-xxl: clamp(32px, calc(20.7324px + 3.0047vw), 64px); /* Между секциями */
 
   /* СКРУГЛЕНИЯ (Border Radius) */
   --radius-sm: 4px;    /* Кнопки, поля ввода */
@@ -32,12 +32,12 @@
   --radius-full: 999px;
 
   /* ТИПОГРАФИКА (Размеры шрифтов) */
-  --text-h1: 48px;
-  --text-h2: 32px;
-  --text-h3: 24px;
-  --text-body: 16px;
-  --text-caption: 12px;
-  --text-mini: 8px;
+  --text-h1: clamp(32px, calc(26.3662px + 1.5023vw), 48px);
+  --text-h2: clamp(24px, calc(21.1831px + 0.7512vw), 32px);
+  --text-h3: clamp(20px, calc(18.5915px + 0.3756vw), 24px);
+  --text-body: clamp(14px, calc(13.2958px + 0.1878vw), 16px);
+  --text-caption: clamp(10px, calc(9.2958px + 0.1878vw), 12px);
+  --text-mini: clamp(6px, calc(5.2958px + 0.1878vw), 8px);
 
   /* ТЕНИ (Shadows) */
   --shadow-card: 0 4px 12px 0 rgba(0,0,0,0.07);
