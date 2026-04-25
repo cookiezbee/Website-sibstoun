@@ -1,4 +1,5 @@
 import { createRoute } from '@tanstack/react-router'
+import { LegalLayout } from '../components/layout/LegalLayout'
 import { Route as RootRoute } from './__root'
 
 export const Route = createRoute({
@@ -9,16 +10,36 @@ export const Route = createRoute({
 
 function TermsPage() {
   return (
-    <section className="w-full bg-bg-section py-xxl">
-      <div className="max-w-full mx-auto px-xxl">
-        <h1 className="text-h2 font-semibold text-text-main mb-xl">
-          Условия использования
-        </h1>
-        <p className="text-body text-text-muted max-w-2xl">
-          Страница в разработке.
-        </p>
-      </div>
+    <section className="w-full bg-bg-section flex-1">
+      <LegalLayout title="Условия использования">
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 1. Предмет соглашения</h2>
+          <p>
+            Настоящие условия регулируют отношения между владельцем сайта и пользователем,
+            возникающие при использовании материалов, сервисов и функционала интернет-ресурса.
+            Продолжая работу с сайтом, пользователь подтверждает ознакомление и согласие с
+            правилами.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 2. Права и обязанности сторон</h2>
+          <p>
+            Пользователь обязуется не нарушать работу сайта, не распространять вредоносное
+            ПО и не использовать контент в способах, противоречащих закону. Владелец сайта
+            вправе изменять функционал, приостанавливать доступ при технических работах и
+            обновлять условия с публикацией актуальной редакции на странице.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 3. Ответственность</h2>
+          <p>
+            Информация на сайте носит справочный характер и может обновляться без
+            предварительного уведомления. Стороны несут ответственность в пределах,
+            установленных применимым правом; за косвенные убытки ответственность может быть
+            ограничена, если это допускается законом.
+          </p>
+        </div>
+      </LegalLayout>
     </section>
   )
 }
-

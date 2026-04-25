@@ -58,7 +58,7 @@ export function NewsSection() {
     <section className="w-full bg-bg-section py-xxl">
       <div className="max-w-full mx-auto px-xxl">
         <div className="flex justify-between items-end">
-          <h2 className="text-h2 font-semibold">Новости</h2>
+          <h2 className="text-h2 font-bold">Новости</h2>
 
           <div className="flex items-center gap-s">
             <Button

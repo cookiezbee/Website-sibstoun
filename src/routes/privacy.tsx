@@ -1,4 +1,5 @@
 import { createRoute } from '@tanstack/react-router'
+import { LegalLayout } from '../components/layout/LegalLayout'
 import { Route as RootRoute } from './__root'
 
 export const Route = createRoute({
@@ -9,16 +10,42 @@ export const Route = createRoute({
 
 function PrivacyPage() {
   return (
-    <section className="w-full bg-bg-section py-xxl">
-      <div className="max-w-full mx-auto px-xxl">
-        <h1 className="text-h2 font-semibold text-text-main mb-xl">
-          Политика конфиденциальности
-        </h1>
-        <p className="text-body text-text-muted max-w-2xl">
-          Страница в разработке.
-        </p>
-      </div>
+    <section className="w-full bg-bg-section flex-1">
+      <LegalLayout title="Политика конфиденциальности">
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 1. Общие положения</h2>
+          <p>
+            Настоящая политика определяет порядок обработки и защиты персональных данных
+            пользователей сайта. Используя ресурс, вы соглашаетесь с условиями обработки
+            информации в соответствии с действующим законодательством.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 2. Цели сбора персональных данных</h2>
+          <p>
+            Персональные данные могут собираться для обратной связи, исполнения договоров,
+            информирования о продукции и услугах, а также для улучшения качества сервиса.
+            Конкретные цели указываются в формах сбора данных и согласиях пользователя.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 3. Порядок обработки данных</h2>
+          <p>
+            Обработка включает сбор, систематизацию, хранение, уточнение, использование и
+            уничтожение данных. Сроки хранения определяются целями обработки и требованиями
+            закона; по достижении целей данные подлежат удалению или обезличиванию.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-h2 font-bold mt-l mb-s">Раздел 4. Требования к защите</h2>
+          <p>
+            Оператор применяет организационные и технические меры для предотвращения
+            несанкционированного доступа, утраты или искажения персональных данных. Доступ
+            к данным ограничен уполномоченным персоналом в объёме, необходимом для выполнения
+            служебных обязанностей.
+          </p>
+        </div>
+      </LegalLayout>
     </section>
   )
 }
-

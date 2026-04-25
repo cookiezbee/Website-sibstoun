@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section className="w-full bg-bg-section min-h-[600px] flex">
       <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
-        <div className="pl-xxl pr-xl py-xxl flex flex-col justify-center">
+        <div className="pl-xxl pr-xxl py-xxl flex flex-col justify-center">
           <div className="max-w-[600px]">
             <h1 className="text-h1 font-extrabold text-text-main mb-m">
               Производство изделий из акрила и кварцевого агломерата

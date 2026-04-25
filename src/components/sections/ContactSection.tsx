@@ -125,7 +125,7 @@ export function ContactSection() {
     <section className="w-full bg-bg-section">
       <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
         <div className="pl-xxl pr-xl py-xxl flex flex-col justify-center">
-          <h2 className="text-h2 font-semibold text-text-main mb-m">
+          <h2 className="text-h2 font-bold text-text-main mb-m">
             Свяжитесь с нами
           </h2>
           <p className="text-body text-text-muted mb-xl max-w-md">
@@ -177,7 +177,7 @@ export function ContactSection() {
             <Checkbox
               label={
                 <span>
-                  Нажимая на кнопку вы соглашаетесь с{' '}
+                  Я даю согласие на обработку персональных данных в соответствии с{' '}
                   <Link
                     to="/privacy"
                     className="text-primary hover:text-primary-hover underline decoration-[1px] underline-offset-4"
