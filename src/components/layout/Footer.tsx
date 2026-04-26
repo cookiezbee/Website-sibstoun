@@ -75,7 +75,7 @@ export function Footer() {
                 <Button variant="ghost" asChild className={contactBtnClasses}>
                   <a href="mailto:Zakaz@sibstone.ru">
                     <MailIcon className="mt-xs shrink-0 text-current" />
-                    <span>Zakaz@sibstone.ru</span>
+                    <span>Zakaz@sibstoun.ru</span>
                   </a>
                 </Button>
               </li>
