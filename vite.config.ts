@@ -6,4 +6,13 @@ import { TanStackRouterVite } from '@tanstack/router-vite-plugin'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), TanStackRouterVite()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://backend.dev.sibstoun-calc.ru',
+        changeOrigin: true,
+        secure: false,
+      }
+    }
+  }
 })

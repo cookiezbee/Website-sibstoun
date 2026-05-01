@@ -1,23 +1,11 @@
 import { ProductCardSlider } from '../ui/ProductCardSlider'
 
+import { GALLERY_CATEGORIES } from '../../constants/galleryCategories'
+
 type Item = { category: string; images: string[] }
 
-const CATEGORIES = [
-  'СТОЛЕШНИЦЫ КУХОННЫЕ',
-  'БАРНЫЕ СТОЙКИ',
-  'СТОЛЕШНИЦЫ В ВАННУЮ',
-  'ПОДОКОННИКИ',
-  'СТОЛЫ',
-  'ДУШЕВЫЕ ПОДДОНЫ',
-  'МОЙКИ И РАКОВИНЫ',
-  'СТОЙКИ РЕСЕПШН',
-  'СТОЛЕШНИЦЫ ДЛЯ БАРОВ И РЕСТОРАНОВ',
-  'СТОЛЕШНИЦЫ ДЛЯ САНУЗЛОВ',
-  'ПРОЧЕЕ',
-]
-
 export function ProductsGallerySection() {
-  const items: Item[] = CATEGORIES.map((category) => ({
+  const items: Item[] = GALLERY_CATEGORIES.map((category) => ({
     category,
     images: ['/src/images/gallery/Example.png', '/src/images/gallery/Example1.png'],
   }))

@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
+import { HeaderAuthActions } from './HeaderAuthActions'
 import { MobileNavPanel } from './MobileNavPanel'
 import { Button } from '../ui/Button'
 import { MenuIcon } from '../ui/icons/MenuIcon'
@@ -55,9 +56,7 @@ export function Header() {
         </nav>
 
         <div className="hidden xl:flex">
-          <Button variant="primary" asChild>
-            <Link to="/login">Калькулятор</Link>
-          </Button>
+          <HeaderAuthActions />
         </div>
 
         <div className="xl:hidden">

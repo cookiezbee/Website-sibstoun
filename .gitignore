@@ -34,3 +34,4 @@ prisma/*.db-journal
 
 # TanStack Router
 .tanstack/
+**/routeTree.gen.ts

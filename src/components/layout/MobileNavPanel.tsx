@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { HeaderAuthActions } from './HeaderAuthActions'
 import { Button } from '../ui/Button'
 import { CloseIcon } from '../ui/icons/CloseIcon'
 
@@ -114,11 +115,7 @@ export function MobileNavPanel({ isOpen, onClose }: MobileNavPanelProps) {
             ))}
           </nav>
 
-          <Button variant="primary" asChild className="w-full">
-            <Link to="/login" onClick={onClose}>
-              Калькулятор
-            </Link>
-          </Button>
+          <HeaderAuthActions layout="full" onMobilePanelClose={onClose} />
         </div>
         </div>
       </div>

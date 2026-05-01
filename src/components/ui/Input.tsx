@@ -7,10 +7,12 @@ export interface InputProps
   label?: string
   error?: string
   hint?: string
+  /** Элемент справа внутри поля (например кнопка с иконкой). */
+  suffix?: React.ReactNode
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, hint, id, ...props }, ref) => {
+  ({ className, label, error, hint, id, suffix, ...props }, ref) => {
     const autoId = React.useId()
     const inputId = id ?? autoId
 
@@ -28,18 +30,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         ) : null}
 
-        <input
-          ref={ref}
-          id={inputId}
-          className={cn(
-            'w-full py-[12px] px-m bg-transparent border rounded-sm outline-none transition-colors text-body text-text-main',
-            'border-border-main placeholder:text-text-disabled',
-            'focus:border-border-focus',
-            error && 'border-error focus:border-error',
-            className,
-          )}
-          {...props}
-        />
+        <div className={cn(suffix ? 'relative' : undefined)}>
+          <input
+            ref={ref}
+            id={inputId}
+            className={cn(
+              'w-full py-[12px] px-m bg-transparent border rounded-sm outline-none transition-colors text-body text-text-main',
+              'border-border-main placeholder:text-text-disabled',
+              'focus:border-border-focus',
+              error && 'border-error focus:border-error',
+              suffix && 'pr-12',
+              className,
+            )}
+            {...props}
+          />
+          {suffix ? (
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-m">
+              <div className="pointer-events-auto">{suffix}</div>
+            </div>
+          ) : null}
+        </div>
 
         {error ? (
           <span className="mt-xs text-caption text-error">{error}</span>
