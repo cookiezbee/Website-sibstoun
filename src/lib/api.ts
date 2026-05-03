@@ -23,7 +23,6 @@ export type ListGalleryImagesResponse = {
   limit: number
 }
 
-/** Backend ErrorResponse uses `code` (ResultCode), not FastAPI's `detail`. */
 type ApiErrorBody = {
   status?: string
   code?: string
@@ -32,7 +31,7 @@ type ApiErrorBody = {
 
 const GALLERY_LIST_ERROR_BY_CODE: Record<string, string> = {
   company_not_found:
-    'компания с таким UUID не найдена или в архиве — проверьте VITE_WEBSITE_COMPANY_UUID и ту же БД, что у бэкенда',
+    'компания с таким UUID не найдена или в архиве',
   material_not_found: 'материал не найден',
   not_found: 'ресурс не найден',
 }

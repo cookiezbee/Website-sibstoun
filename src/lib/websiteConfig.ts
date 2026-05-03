@@ -1,8 +1,8 @@
 export function getWebsiteCompanyUuid(): string {
-  const uuid = (import.meta as any).env?.VITE_WEBSITE_COMPANY_UUID as string | undefined
+  const uuid = (import.meta as any).env?.VITE_COMPANY_UUID as string | undefined
 
   if (!uuid || !uuid.trim()) {
-    throw new Error('VITE_WEBSITE_COMPANY_UUID is not set')
+    throw new Error('VITE_COMPANY_UUID is not set')
   }
 
   return uuid.trim()
