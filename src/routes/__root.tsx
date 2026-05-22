@@ -1,6 +1,7 @@
 import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
+import { ScrollToTopButton } from '../components/layout/ScrollToTopButton'
 
 export const Route = createRootRoute({
   component: RootLayout,
@@ -16,6 +17,7 @@ function RootLayout() {
       </main>
 
       <Footer />
+      <ScrollToTopButton />
     </div>
   )
 }

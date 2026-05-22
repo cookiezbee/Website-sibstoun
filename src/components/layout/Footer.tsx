@@ -4,19 +4,21 @@ import { ClockIcon } from '../ui/icons/ClockIcon'
 import { MailIcon } from '../ui/icons/MailIcon'
 import { MapPinIcon } from '../ui/icons/MapPinIcon'
 import { PhoneIcon } from '../ui/icons/PhoneIcon'
+import { PRODUCT_NAV_ITEMS } from '../../constants/productsNav'
 
 type FooterLink = {
   label: string
   to: string
+  search?: { editOrder: null } | { edit: null } | { material: null }
 }
 
 const navLinks: FooterLink[] = [
   { label: 'Главная', to: '/' },
   { label: 'О компании', to: '/about' },
-  { label: 'Новости', to: '/news' },
-  { label: 'Галерея', to: '/gallery' },
-  { label: 'Материалы', to: '/materials' },
-  { label: 'Продукция', to: '/products' },
+  { label: 'Новости', to: '/news', search: { edit: null } },
+  { label: 'Галерея', to: '/gallery', search: { editOrder: null } },
+  { label: 'Материалы', to: '/materials', search: { material: null } },
+  ...PRODUCT_NAV_ITEMS.map((item) => ({ label: item.label, to: item.path })),
   { label: 'Контакты', to: '/contacts' },
 ]
 
@@ -51,7 +53,9 @@ export function Footer() {
             <nav aria-label="Навигация в подвале" className="flex flex-col items-center md:items-start gap-s lg:gap-m">
               {navLinks.map((link) => (
                 <Button key={link.to} variant="ghost" asChild className={footerBtnClasses}>
-                  <Link to={link.to}>{link.label}</Link>
+                  <Link to={link.to} {...(link.search ? { search: link.search as never } : {})}>
+                    {link.label}
+                  </Link>
                 </Button>
               ))}
             </nav>

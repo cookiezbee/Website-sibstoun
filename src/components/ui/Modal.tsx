@@ -1,5 +1,7 @@
 import type React from 'react'
 
+import { iconControlClassName, iconHitButtonClassName } from '../../lib/iconClasses'
+import { cn } from '../../lib/utils'
 import { CloseIcon } from './icons/CloseIcon'
 
 type ModalProps = {
@@ -13,7 +15,7 @@ export function Modal({ isOpen, onClose, children }: ModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -22,9 +24,10 @@ export function Modal({ isOpen, onClose, children }: ModalProps) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-m right-m p-xs text-text-muted hover:text-text-main transition-colors"
+          className={cn(iconHitButtonClassName, 'absolute right-m top-m text-text-muted hover:text-text-main')}
+          aria-label="Закрыть"
         >
-          <CloseIcon className="w-6 h-6" />
+          <CloseIcon className={iconControlClassName} />
         </button>
 
         {children}

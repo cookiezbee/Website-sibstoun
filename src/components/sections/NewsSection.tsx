@@ -1,27 +1,59 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 
+import { galleryCarouselControlClassName } from '../../lib/galleryCarouselButtonClass'
+import { sectionNavArrowIconClassName } from '../../lib/iconClasses'
+import { listWebsiteNews, type WebsiteNews } from '../../lib/api'
+import { formatNewsDateRu, htmlToPlainTextPreview } from '../../lib/newsHtml'
+import { getWebsiteCompanyUuid } from '../../lib/websiteConfig'
 import { Button } from '../ui/Button'
 import { NewsCard } from '../ui/NewsCard'
+import { NewsDetailModal, type NewsDetailModalItem } from '../ui/NewsDetailModal'
 import { ArrowRightIcon } from '../ui/icons/ArrowRightIcon'
 import { ProductSliderArrowLeftIcon } from '../ui/icons/ProductSliderArrowLeftIcon'
 import { ProductSliderArrowRightIcon } from '../ui/icons/ProductSliderArrowRightIcon'
 
-type NewsItem = {
-  date: string
-  title: string
-  description: string
+const HOME_NEWS_LIMIT = 6
+
+function toModalItem(item: WebsiteNews): NewsDetailModalItem {
+  return {
+    uuid: item.uuid,
+    title: item.header,
+    descriptionHtml: item.description,
+    mediaUrl: item.url,
+    createdAtIso: item.created_at,
+  }
 }
 
-const NEWS_ITEMS: NewsItem[] = Array.from({ length: 6 }, () => ({
-  date: '23 апреля 2026',
-  title: 'Новость',
-  description: 'Здесь будет текст новости. Скоро мы добавим текст.',
-}))
-
 export function NewsSection() {
+  const companyUuid = getWebsiteCompanyUuid()
+  const [newsItems, setNewsItems] = useState<WebsiteNews[]>([])
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [modalNews, setModalNews] = useState<NewsDetailModalItem | null>(null)
+
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [visibleSlides, setVisibleSlides] = useState(1)
+  const [visibleSlides, setVisibleSlides] = useState(2)
+
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const res = await listWebsiteNews({ companyUuid, skip: 0, limit: HOME_NEWS_LIMIT })
+        if (!cancelled) {
+          setNewsItems(res.news)
+          setLoadError(null)
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setNewsItems([])
+          setLoadError(err instanceof Error ? err.message : 'Ошибка загрузки')
+        }
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [companyUuid])
 
   useEffect(() => {
     const updateVisibleSlides = () => {
@@ -29,11 +61,7 @@ export function NewsSection() {
         setVisibleSlides(4)
         return
       }
-      if (window.matchMedia('(min-width: 768px)').matches) {
-        setVisibleSlides(2)
-        return
-      }
-      setVisibleSlides(1)
+      setVisibleSlides(2)
     }
 
     updateVisibleSlides()
@@ -41,23 +69,29 @@ export function NewsSection() {
     return () => window.removeEventListener('resize', updateVisibleSlides)
   }, [])
 
+  const displayItems = newsItems
+
   const maxIndex = useMemo(() => {
-    const totalItems = NEWS_ITEMS.length + 1
+    const totalItems = displayItems.length + 1
     return Math.max(0, totalItems - visibleSlides)
-  }, [visibleSlides])
+  }, [displayItems.length, visibleSlides])
+
+  useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, maxIndex))
+  }, [maxIndex])
 
   const goPrev = () => {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : prev))
   }
 
   const goNext = () => {
-    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0))
+    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : prev))
   }
 
   return (
     <section className="w-full bg-bg-section py-xxl">
       <div className="max-w-full mx-auto px-xxl">
-        <div className="flex justify-between items-end">
+        <div className="flex justify-between items-end gap-m">
           <h2 className="text-h2 font-bold">Новости</h2>
 
           <div className="flex items-center gap-s">
@@ -65,7 +99,7 @@ export function NewsSection() {
               variant="ghost"
               onClick={goPrev}
               disabled={currentIndex === 0}
-              className="border border-border-main rounded-md !p-m disabled:border-disabled disabled:text-text-disabled"
+              className={galleryCarouselControlClassName}
               aria-label="Предыдущие новости"
             >
               <ProductSliderArrowLeftIcon className="w-m h-m" />
@@ -73,7 +107,8 @@ export function NewsSection() {
             <Button
               variant="ghost"
               onClick={goNext}
-              className="border border-border-main rounded-md !p-m"
+              disabled={currentIndex >= maxIndex}
+              className={galleryCarouselControlClassName}
               aria-label="Следующие новости"
             >
               <ProductSliderArrowRightIcon className="w-m h-m" />
@@ -81,37 +116,45 @@ export function NewsSection() {
           </div>
         </div>
 
+        {loadError ? (
+          <p className="mt-m text-caption text-text-muted" role="status">
+            {loadError}
+          </p>
+        ) : null}
+
         <div className="relative mt-xl">
           <div className="overflow-hidden px-m py-m -mx-m -my-m">
             <div
-              className="flex gap-xl transition-transform duration-500 ease-in-out [--news-slide-width:100%] md:[--news-slide-width:calc(50%-var(--spacing-xl)/2)] lg:[--news-slide-width:calc(25%-var(--spacing-xl)*3/4)]"
+              className="flex gap-m transition-transform duration-500 ease-in-out sm:gap-xl [--news-carousel-gap:var(--spacing-m)] sm:[--news-carousel-gap:var(--spacing-xl)] [--news-slide-width:calc(50%-var(--news-carousel-gap)/2)] lg:[--news-slide-width:calc(25%-var(--news-carousel-gap)*3/4)]"
               style={{
-                transform: `translateX(calc(-${currentIndex} * (var(--news-slide-width) + var(--spacing-xl))))`,
+                transform: `translateX(calc(-${currentIndex} * (var(--news-slide-width) + var(--news-carousel-gap))))`,
               }}
             >
-              {NEWS_ITEMS.map((item, idx) => (
+              {displayItems.map((item) => (
                 <div
-                  key={idx}
-                  className="shrink-0 w-full md:w-[calc(50%-var(--spacing-xl)/2)] lg:w-[calc(25%-var(--spacing-xl)*3/4)]"
+                  key={item.uuid}
+                  className="shrink-0 w-[var(--news-slide-width)]"
                 >
                   <NewsCard
-                    date={item.date}
-                    title={item.title}
-                    description={item.description}
+                    date={formatNewsDateRu(item.created_at)}
+                    title={item.header}
+                    descriptionPreview={htmlToPlainTextPreview(item.description, 220)}
+                    imageUrl={item.url}
+                    onDetailsClick={() => setModalNews(toModalItem(item))}
                   />
                 </div>
               ))}
 
-              <div className="shrink-0 w-full md:w-[calc(50%-var(--spacing-xl)/2)] lg:w-[calc(25%-var(--spacing-xl)*3/4)]">
-                <div className="flex items-center justify-center h-full min-h-[400px]">
+              <div className="shrink-0 w-[var(--news-slide-width)]">
+                <div className="flex h-full min-h-[200px] items-center justify-center sm:min-h-[320px] lg:min-h-[400px]">
                   <Button
                     variant="primary"
-                    className="uppercase px-xl inline-flex items-center gap-s"
+                    className="inline-flex items-center gap-xs px-xl uppercase min-[400px]:gap-s"
                     asChild
                   >
-                    <Link to="/news">
+                    <Link to="/news" search={{ edit: null } as never}>
                       ВСЕ НОВОСТИ
-                      <ArrowRightIcon className="w-m h-m" />
+                      <ArrowRightIcon className={sectionNavArrowIconClassName} aria-hidden />
                     </Link>
                   </Button>
                 </div>
@@ -120,6 +163,12 @@ export function NewsSection() {
           </div>
         </div>
       </div>
+
+      <NewsDetailModal
+        open={Boolean(modalNews)}
+        onClose={() => setModalNews(null)}
+        news={modalNews}
+      />
     </section>
   )
 }

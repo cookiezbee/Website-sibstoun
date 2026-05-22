@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { formControlDisabledSurfaceClassName } from '../../lib/formControlDisabledSurface'
 import { cn } from '../../lib/utils'
 
 export interface SelectProps
@@ -10,17 +11,17 @@ export interface SelectProps
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, error, hint, id, children, ...props }, ref) => {
+  ({ className, label, error, hint, id, children, disabled, ...props }, ref) => {
     const autoId = React.useId()
     const selectId = id ?? autoId
 
     return (
-      <div className="flex flex-col">
+      <div className={cn('flex min-w-0 w-full flex-col', disabled && 'pointer-events-none')}>
         {label ? (
           <label
             htmlFor={selectId}
             className={cn(
-              'text-caption uppercase font-semibold mb-s',
+              'mb-s text-caption font-semibold uppercase',
               error ? 'text-error' : 'text-text-muted',
             )}
           >
@@ -31,11 +32,13 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={selectId}
+          disabled={disabled}
           className={cn(
-            'w-full py-[12px] px-m bg-transparent border rounded-sm outline-none transition-colors text-body text-text-main',
-            'border-border-main',
+            'w-full min-w-0 rounded-sm border border-border-main bg-transparent px-m py-sm text-body text-text-main outline-none transition-colors',
+            'min-[400px]:py-[12px]',
             'focus:border-border-focus',
             error && 'border-error focus:border-error',
+            disabled && formControlDisabledSurfaceClassName,
             className,
           )}
           {...props}

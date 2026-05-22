@@ -12,7 +12,7 @@ export const Route = createRoute({
 
 function AboutPage() {
   return (
-    <div className="mt-xxl mb-xxl flex-1 flex flex-col gap-xxl">
+    <div className="mt-xxl mb-xxl flex min-w-0 flex-1 flex-col gap-xxl">
       <AboutHero />
       <AboutProcess />
       <AboutStats />

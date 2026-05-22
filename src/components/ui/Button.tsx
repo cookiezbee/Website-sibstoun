@@ -5,13 +5,17 @@ import { Slot } from '@radix-ui/react-slot'
 import { cn } from '../../lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none disabled:pointer-events-none text-body font-semibold uppercase rounded-sm active:scale-[0.98]',
+  [
+    'inline-flex items-center justify-center whitespace-nowrap transition-all duration-200',
+    'focus-visible:outline-none disabled:pointer-events-none font-semibold uppercase rounded-sm active:scale-[0.98]',
+    'text-caption sm:text-body',
+  ].join(' '),
   {
     variants: {
       variant: {
         primary: [
           'bg-primary text-bg-section',
-          'py-m px-xl',
+          'py-sm px-l min-[400px]:py-m min-[400px]:px-xl',
           'font-medium',
           'hover:bg-primary-hover',
           'active:ring-2 active:ring-border-focus active:ring-offset-2',
@@ -20,7 +24,7 @@ const buttonVariants = cva(
 
         secondary: [
           'bg-transparent border border-border-main text-primary',
-          'py-m px-xl',
+          'py-sm px-l min-[400px]:py-m min-[400px]:px-xl',
           'hover:border-primary-hover hover:text-primary-hover',
           'active:ring-2 active:ring-inset active:ring-border-focus active:border-transparent',
           'disabled:border-disabled disabled:text-disabled',
@@ -28,7 +32,7 @@ const buttonVariants = cva(
 
         ghost: [
           'bg-transparent text-primary border border-transparent',
-          'py-m',
+          'py-sm min-[400px]:py-m',
           'hover:text-primary-hover',
           'active:no-underline active:text-primary',
           'disabled:text-disabled',

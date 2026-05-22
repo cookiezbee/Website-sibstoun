@@ -14,7 +14,9 @@ import { Button } from '../ui/Button'
 import { Modal } from '../ui/Modal'
 
 import heroImageUrl from '../../images/Hero.png'
-import { submitContactForm } from '../../lib/api'
+import { submitWebsiteLead } from '../../lib/api'
+import { getWebsiteCompanyUuid } from '../../lib/websiteConfig'
+import { cn } from '../../lib/utils'
 
 type MaskedInputProps = InputProps &
   Record<string, unknown> & {
@@ -42,7 +44,7 @@ const contactSchema = z.object({
     }
   }),
   phone: z.string().superRefine((val, ctx) => {
-    const raw = val.replace(/\D/g, '') // Оставляем только цифры
+    const raw = val.replace(/\D/g, '')
     if (raw.length === 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -64,6 +66,9 @@ const contactSchema = z.object({
       })
     }
   }),
+  description: z
+    .string()
+    .max(4000, 'Не более 4000 символов'),
   consent: z.boolean().refine((v) => v === true, {
     message: 'Необходимо согласие',
   }),
@@ -76,6 +81,7 @@ export function ContactSection() {
     () => ({
       name: '',
       phone: '',
+      description: '',
       consent: false,
     }),
     [],
@@ -87,7 +93,7 @@ export function ContactSection() {
 
   const {
     register,
-    control, // Обязательно достаем control для Controller
+    control,
     handleSubmit,
     reset,
     formState: { errors, isValid, touchedFields },
@@ -98,7 +104,15 @@ export function ContactSection() {
   })
 
   const mutation = useMutation({
-    mutationFn: submitContactForm,
+    mutationFn: (values: ContactFormValues) =>
+      submitWebsiteLead({
+        companyUuid: getWebsiteCompanyUuid(),
+        contactName: values.name,
+        phone: values.phone,
+        notes: values.description.trim() || undefined,
+        sourcePage:
+          typeof window !== 'undefined' ? window.location.pathname : '/contacts',
+      }),
     onSuccess: () => {
       reset()
       setIsSuccessModalOpen(true)
@@ -118,23 +132,25 @@ export function ContactSection() {
   const phoneShowHint = Boolean(phoneFocused && errors.phone && !phoneShowError)
 
   const onSubmit = (values: ContactFormValues) => {
-    mutation.mutate({ name: values.name, phone: values.phone })
+    mutation.mutate(values)
   }
 
   return (
     <section className="w-full bg-bg-section">
-      <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
-        <div className="pl-xxl pr-xl py-xxl flex flex-col justify-center">
-          <h2 className="text-h2 font-bold text-text-main mb-m">
-            Свяжитесь с нами
-          </h2>
-          <p className="text-body text-text-muted mb-xl max-w-md">
-            Наши эксперты готовы проконсультировать вас по выбору материалов и
-            расчету проекта.
-          </p>
+      <div className="flex w-full flex-col lg:grid lg:grid-cols-2">
+        <div className="order-1 flex flex-col items-center justify-center px-xxl py-xxl lg:order-none lg:items-stretch lg:px-xxl lg:py-xxl lg:pl-xxl lg:pr-xl">
+          <div className="mx-auto w-full max-w-md text-center lg:mx-0 lg:max-w-none lg:text-left">
+            <h2 className="text-h2 font-bold text-text-main mb-m">
+              Свяжитесь с нами
+            </h2>
+            <p className="mx-auto mb-xl max-w-md text-body text-text-muted lg:mx-0">
+              Наши эксперты готовы проконсультировать вас по выбору материалов и
+              расчету проекта.
+            </p>
+          </div>
 
           <form
-            className="flex flex-col gap-m max-w-md"
+            className="mx-auto flex w-full max-w-md flex-col gap-m text-left lg:mx-0"
             onSubmit={handleSubmit(onSubmit)}
             noValidate
           >
@@ -174,6 +190,36 @@ export function ContactSection() {
               )}
             />
 
+            <div className="flex min-w-0 w-full flex-col">
+              <label
+                htmlFor="contact-description"
+                className={cn(
+                  'mb-s text-caption font-semibold uppercase',
+                  errors.description ? 'text-error' : 'text-text-muted',
+                )}
+              >
+                СООБЩЕНИЕ (НЕОБЯЗАТЕЛЬНО)
+              </label>
+              <textarea
+                id="contact-description"
+                rows={4}
+                placeholder="Расскажите о проекте или задайте вопрос"
+                className={cn(
+                  'w-full min-w-0 resize-y rounded-sm border border-border-main bg-transparent px-m py-sm text-body text-text-main outline-none transition-[color,background-color,border-color,opacity]',
+                  'min-[400px]:py-[12px]',
+                  'placeholder:text-text-disabled',
+                  'focus:border-border-focus',
+                  errors.description && 'border-error focus:border-error',
+                )}
+                {...register('description')}
+              />
+              {errors.description ? (
+                <span className="mt-xs text-caption text-error">
+                  {errors.description.message}
+                </span>
+              ) : null}
+            </div>
+
             <Checkbox
               label={
                 <span>
@@ -207,7 +253,7 @@ export function ContactSection() {
           </form>
         </div>
 
-        <div className="relative w-full h-[400px] lg:h-auto overflow-hidden">
+        <div className="relative order-2 h-[400px] w-full overflow-hidden lg:order-none lg:h-auto">
           <img
             src={heroImageUrl}
             alt=""

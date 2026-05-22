@@ -1,3 +1,5 @@
+import { iconCardClassName } from '../../lib/iconClasses'
+import { cn } from '../../lib/utils'
 import { InfoIcon } from '../ui/icons/InfoIcon'
 import { FeatureCard } from '../ui/FeatureCard'
 
@@ -16,9 +18,9 @@ const WHY_US_CARDS: WhyUsCard[] = [
   },
   {
     id: '2',
-    title: 'Собственное производство',
+    title: 'Пример',
     description:
-      'Контролируем каждый этап создания изделия: от замера до финальной полировки.',
+      'Пример.',
   },
   {
     id: '3',
@@ -42,11 +44,11 @@ export function WhyUs() {
           Почему именно мы?
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl">
+        <div className="grid grid-cols-2 gap-m pb-m min-[540px]:gap-xl lg:grid-cols-4">
           {WHY_US_CARDS.map((card) => (
             <FeatureCard
               key={card.id}
-              icon={<InfoIcon className="text-primary w-12 h-12 shrink-0" />}
+              icon={<InfoIcon className={cn('text-primary', iconCardClassName)} />}
               title={card.title}
               description={card.description}
             />

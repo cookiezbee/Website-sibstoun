@@ -20,6 +20,7 @@
   /* ОТСТУПЫ (Spacing) */
   --spacing-xs: 4px; /* Микро отступы, иконки */
   --spacing-s: clamp(6px, calc(5.2958px + 0.1878vw), 8px); /* Внутри input */
+  --spacing-sm: clamp(9px, calc(8.1px + 0.203vw), 12px);
   --spacing-m: clamp(12px, calc(10.5915px + 0.3756vw), 16px); /* Кнопки, формы */
   --spacing-l: clamp(16px, calc(13.1831px + 0.7512vw), 24px); /* Внутри карточек */
   --spacing-xl: clamp(20px, calc(15.7746px + 1.1268vw), 32px); /* Между элементами */
@@ -42,4 +43,106 @@
   /* ТЕНИ (Shadows) */
   --shadow-card: 0 4px 12px 0 rgba(0,0,0,0.07);
   --shadow-modal: 0 10px 32px 0 rgba(0,0,0,0.12);
+
+  /* Lightbox отступ между увеличенным фото и кнопками «вперёд/назад» по бокам */
+  --lightbox-side-nav-gap: var(--spacing-m);
+
+  /* Иконки адаптивный размер */
+  --icon-card: clamp(1.75rem, calc(1.35rem + 1.25vw), 3rem);
+  --icon-control: clamp(1.125rem, calc(1rem + 0.65vw), 1.5rem);
+  --icon-nav: max(1.25rem, clamp(1.125rem, calc(1rem + 0.9vw), 1.75rem));
+  --touch-target-icon: max(2.75rem, clamp(2.5rem, calc(2.25rem + 1.25vw), 3rem));
+}
+
+/* Скроллбар */
+.news-modal-scroll {
+  --news-scrollbar-width: 10px;
+  --news-scrollbar-gap: var(--spacing-sm);
+  margin-right: calc((var(--news-scrollbar-width) + var(--news-scrollbar-gap)) * -1);
+  padding-right: calc(var(--spacing-xxl) + var(--news-scrollbar-width) + var(--news-scrollbar-gap));
+
+  scrollbar-gutter: stable;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-primary) transparent; /* Firefox */
+}
+
+.news-modal-scroll::-webkit-scrollbar {
+  width: var(--news-scrollbar-width);
+}
+
+.news-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-modal-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-main);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.news-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.app-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-border-main) transparent; /* Firefox */
+}
+
+.app-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.app-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-main);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.app-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.news-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--color-primary) transparent; /* Firefox */
+}
+
+.news-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.news-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-main);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.news-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-hover);
+}
+
+:where(a[href], button, [role='button'], input[type='button'], input[type='submit'], input[type='reset'], summary) {
+  cursor: pointer;
+}
+
+:where(button:disabled, input:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+:where(a:not([href])) {
+  cursor: default;
 }

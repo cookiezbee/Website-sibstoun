@@ -1,17 +1,21 @@
 import * as React from 'react'
 
+import { iconControlClassName, iconHitButtonClassName } from '../../lib/iconClasses'
+import { cn } from '../../lib/utils'
 import { CloseIcon } from './icons/CloseIcon'
 
 const FALLBACK_IMAGE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23EAEBEA'/%3E%3C/svg%3E"
 
 export type MaterialDetailsModalMaterial = {
-  imagePlaceholderUrl: string
+  imageUrl: string | null
   category: string
   title: string
-  characteristics: string
-  application: string
-  advantages: string
+  description?: string | null
+  producer?: string | null
+  color?: string | null
+  collection?: string | null
+  thickness?: string | null
 }
 
 export type MaterialDetailsModalProps = {
@@ -55,18 +59,30 @@ export function MaterialDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-m"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-[80vw] max-w-[1000px] max-h-[calc(100vh-64px)] overflow-hidden rounded-lg bg-bg-section shadow-modal">
-        <div className="grid h-full grid-cols-1 md:grid-cols-2">
-          <div className="relative h-full">
+      <div className="relative flex max-h-[min(92dvh,calc(100vh-2rem))] w-full max-w-[1000px] flex-col overflow-hidden rounded-lg bg-bg-section shadow-modal">
+        <button
+          type="button"
+          onClick={onClose}
+          className={cn(
+            iconHitButtonClassName,
+            'absolute right-m top-m z-30 rounded-full border-0 bg-bg-section',
+          )}
+          aria-label="Закрыть"
+        >
+          <CloseIcon className={iconControlClassName} />
+        </button>
+
+        <div className="flex min-h-0 flex-1 flex-col md:grid md:grid-cols-2">
+          <div className="relative order-1 max-h-[min(300px,46vh)] min-h-[220px] shrink-0 overflow-hidden bg-disabled md:order-none md:max-h-none md:h-full md:min-h-0">
             <img
-              src={material.imagePlaceholderUrl}
+              src={material.imageUrl || FALLBACK_IMAGE}
               alt={material.title}
               className="h-full w-full object-cover"
               loading="lazy"
@@ -76,47 +92,38 @@ export function MaterialDetailsModal({
             />
           </div>
 
-          <div className="relative h-full overflow-y-auto p-xxl">
-            <button
-              type="button"
-              onClick={onClose}
-              className="absolute right-l top-l inline-flex h-6 w-6 items-center justify-center rounded-full text-primary hover:text-primary-hover"
-              aria-label="Закрыть"
-            >
-              <CloseIcon className="h-6 w-6" />
-            </button>
-
+          <div className="order-2 min-h-0 overflow-y-auto overscroll-contain px-xxl pb-xxl pt-14 text-center md:order-none md:px-xxl md:pb-xxl md:pt-xxl md:text-left">
             <p className="text-caption font-semibold uppercase text-text-muted leading-none">
               {material.category}
             </p>
-            <h3 className="text-h2 font-bold text-text-main mt-s">
-              {material.title}
-            </h3>
+            <h3 className="text-h2 font-bold text-text-main mt-s">{material.title}</h3>
 
-            <p className="mt-xl text-caption font-semibold uppercase text-text-muted">
-              ХАРАКТЕРИСТИКИ
-            </p>
+            <p className="mt-xl text-caption font-semibold uppercase text-text-muted">Описание</p>
             <p className="mt-s text-body font-normal text-text-main">
-              {material.characteristics}
+              {material.description?.trim() ? material.description : '—'}
             </p>
 
-            <p className="mt-xl text-caption font-semibold uppercase text-text-muted">
-              ПРИМЕНЕНИЕ
-            </p>
-            <p className="mt-s text-body font-normal text-text-main">
-              {material.application}
-            </p>
-
-            <p className="mt-xl text-caption font-semibold uppercase text-text-muted">
-              ПРЕИМУЩЕСТВА
-            </p>
-            <p className="mt-s text-body font-normal text-text-main">
-              {material.advantages}
-            </p>
+            <div className="mt-xl space-y-m">
+              <div>
+                <p className="text-caption font-semibold uppercase text-text-muted">Производитель</p>
+                <p className="mt-xs text-body text-text-main">{material.producer?.trim() || '—'}</p>
+              </div>
+              <div>
+                <p className="text-caption font-semibold uppercase text-text-muted">Цвет</p>
+                <p className="mt-xs text-body text-text-main">{material.color?.trim() || '—'}</p>
+              </div>
+              <div>
+                <p className="text-caption font-semibold uppercase text-text-muted">Коллекция</p>
+                <p className="mt-xs text-body text-text-main">{material.collection?.trim() || '—'}</p>
+              </div>
+              <div>
+                <p className="text-caption font-semibold uppercase text-text-muted">Толщина</p>
+                <p className="mt-xs text-body text-text-main">{material.thickness?.trim() || '—'}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   )
 }
-

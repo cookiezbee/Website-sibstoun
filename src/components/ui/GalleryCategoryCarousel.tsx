@@ -1,90 +1,96 @@
 import * as React from 'react'
+import { Link } from '@tanstack/react-router'
 
-import type { GalleryImage } from '../../lib/api'
+import { galleryCategorySectionId, galleryCategoryShortDescription } from '../../constants/galleryCategories'
+import type { PublicGalleryOrder, PublicGalleryPhoto } from '../../lib/api'
+import { GALLERY_MOSAIC_LG_MIN_PX } from '../../lib/galleryLayout'
+import { galleryCarouselControlClassName } from '../../lib/galleryCarouselButtonClass'
 import { toSentenceCase } from '../../lib/text'
 import { Button } from './Button'
 import { ProductSliderArrowLeftIcon } from './icons/ProductSliderArrowLeftIcon'
 import { ProductSliderArrowRightIcon } from './icons/ProductSliderArrowRightIcon'
 
-export type GalleryCategoryCarouselProps = {
-  category: string
-  images: GalleryImage[]
-  onImageClick: (image: GalleryImage) => void
+export type GalleryCarouselCard = {
+  reactKey: string
+  sectionCategory: string
+  order: PublicGalleryOrder
+  photosInSection: PublicGalleryPhoto[]
+  coverPhoto: PublicGalleryPhoto
+  title: string
 }
 
-export function GalleryCategoryCarousel({
-  category,
-  images,
-  onImageClick,
-}: GalleryCategoryCarouselProps) {
-  const containerRef = React.useRef<HTMLDivElement | null>(null)
-  const [canScrollLeft, setCanScrollLeft] = React.useState(false)
-  const [canScrollRight, setCanScrollRight] = React.useState(false)
+export type GalleryCategoryCarouselProps = {
+  category: string
+  cards: GalleryCarouselCard[]
+  onCardClick: (card: GalleryCarouselCard) => void
+}
 
-  const updateScrollState = React.useCallback(() => {
-    const el = containerRef.current
-    if (!el) return
+export function GalleryCategoryCarousel({ category, cards, onCardClick }: GalleryCategoryCarouselProps) {
+  const [currentIndex, setCurrentIndex] = React.useState(0)
+  const [visibleSlides, setVisibleSlides] = React.useState(2)
 
-    // Use a small epsilon to avoid off-by-one due to subpixel rounding.
-    const epsilon = 2
-    const maxScrollLeft = el.scrollWidth - el.clientWidth
-    const hasOverflow = maxScrollLeft > epsilon
-
-    if (!hasOverflow) {
-      setCanScrollLeft(false)
-      setCanScrollRight(false)
-      return
+  React.useEffect(() => {
+    const updateVisibleSlides = () => {
+      if (window.matchMedia(`(min-width: ${GALLERY_MOSAIC_LG_MIN_PX}px)`).matches) {
+        setVisibleSlides(4)
+        return
+      }
+      setVisibleSlides(2)
     }
 
-    setCanScrollLeft(el.scrollLeft > epsilon)
-    setCanScrollRight(el.scrollLeft < maxScrollLeft - epsilon)
+    updateVisibleSlides()
+    window.addEventListener('resize', updateVisibleSlides)
+    return () => window.removeEventListener('resize', updateVisibleSlides)
   }, [])
 
-  const scrollByOneCard = (direction: -1 | 1) => {
-    const container = containerRef.current
-    if (!container) return
+  const maxIndex = React.useMemo(() => {
+    return Math.max(0, cards.length - visibleSlides)
+  }, [cards.length, visibleSlides])
 
-    const firstCard = container.querySelector('[data-gallery-card="1"]') as HTMLElement | null
-    const step = firstCard ? firstCard.offsetWidth + 16 : 320
-    container.scrollBy({ left: direction * step, behavior: 'smooth' })
+  React.useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, maxIndex))
+  }, [maxIndex])
+
+  const goPrev = () => {
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : prev))
   }
 
-  React.useEffect(() => {
-    updateScrollState()
-  }, [images.length, updateScrollState])
+  const goNext = () => {
+    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : prev))
+  }
 
-  React.useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
-    const onScroll = () => updateScrollState()
-    el.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      el.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [updateScrollState])
+  const hasCards = cards.length > 0
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-m">
-        <h2 className="text-h3 font-semibold text-text-main">{toSentenceCase(category)}</h2>
-        <div className="flex items-center gap-s">
+      <div className="flex flex-col gap-l sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h2 className="text-h3 font-semibold text-text-main">
+            <Link
+              to="/products"
+              hash={galleryCategorySectionId(category)}
+              className="text-inherit no-underline underline-offset-4 hover:underline"
+            >
+              {toSentenceCase(category)}
+            </Link>
+          </h2>
+          <p className="mt-s text-body text-text-muted">{galleryCategoryShortDescription(category)}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-s self-end sm:self-start">
           <Button
             variant="ghost"
-            onClick={() => scrollByOneCard(-1)}
-            disabled={!canScrollLeft}
-            className="border border-border-main rounded-md !p-m disabled:border-disabled disabled:text-text-disabled"
+            onClick={goPrev}
+            disabled={!hasCards || currentIndex === 0}
+            className={galleryCarouselControlClassName}
             aria-label="Назад"
           >
             <ProductSliderArrowLeftIcon className="w-m h-m" />
           </Button>
           <Button
             variant="ghost"
-            onClick={() => scrollByOneCard(1)}
-            disabled={!canScrollRight}
-            className="border border-border-main rounded-md !p-m disabled:border-disabled disabled:text-text-disabled"
+            onClick={goNext}
+            disabled={!hasCards || currentIndex >= maxIndex}
+            className={galleryCarouselControlClassName}
             aria-label="Вперед"
           >
             <ProductSliderArrowRightIcon className="w-m h-m" />
@@ -92,39 +98,48 @@ export function GalleryCategoryCarousel({
         </div>
       </div>
 
-      <div
-        ref={containerRef}
-        className="mt-l flex gap-4 overflow-x-auto pb-2 scroll-smooth snap-x snap-mandatory"
-      >
-        {images.map((img, idx) => (
-          <button
-            key={img.uuid}
-            type="button"
-            data-gallery-card={idx === 0 ? '1' : undefined}
-            className="snap-start shrink-0 w-[calc((100%-3*16px)/4)] min-w-[220px] max-w-[320px] rounded-md overflow-hidden bg-bg-section border border-border-main hover:shadow-card transition-shadow"
-            onClick={() => onImageClick(img)}
-            aria-label={img.name || 'Открыть изображение'}
-          >
-            <div className="aspect-[4/3] w-full bg-disabled">
-              <img
-                src={img.url}
-                alt={img.name || category}
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
+      {!hasCards ? (
+        <div className="text-text-muted text-body py-l mt-l">Пока нет работ в этой категории</div>
+      ) : (
+        <div className="relative mt-l">
+          <div className="overflow-hidden px-m py-m -mx-m -my-m">
+            <div
+              className="flex items-stretch gap-m transition-transform duration-500 ease-in-out sm:gap-xl [--gallery-carousel-gap:var(--spacing-m)] sm:[--gallery-carousel-gap:var(--spacing-xl)] [--gallery-slide-width:calc(50%-var(--gallery-carousel-gap)/2)] lg:[--gallery-slide-width:calc(25%-var(--gallery-carousel-gap)*3/4)]"
+              style={{
+                transform: `translateX(calc(-${currentIndex} * (var(--gallery-slide-width) + var(--gallery-carousel-gap))))`,
+              }}
+            >
+              {cards.map((card) => (
+                <div
+                  key={card.reactKey}
+                  className="flex h-auto min-h-0 shrink-0 self-stretch w-[var(--gallery-slide-width)]"
+                >
+                  <button
+                    type="button"
+                    className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-md border border-border-main bg-bg-section text-left transition-shadow hover:shadow-card"
+                    onClick={() => onCardClick(card)}
+                    aria-label={card.title}
+                  >
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-disabled">
+                      <img
+                        src={card.coverPhoto.url}
+                        alt={card.title}
+                        className="absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex min-h-0 flex-1 flex-col justify-end p-m">
+                      <p className="line-clamp-2 text-caption font-medium text-text-main">
+                        {card.title}
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              ))}
             </div>
-            <div className="p-m">
-              <p className="text-body font-medium text-text-main line-clamp-2">
-                {img.name || 'Без названия'}
-              </p>
-            </div>
-          </button>
-        ))}
-        {images.length === 0 ? (
-          <div className="text-text-muted text-body py-l">Пока нет фото</div>
-        ) : null}
-      </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
-

@@ -27,7 +27,7 @@ export function HeaderAuthActions({ layout = 'inline', onMobilePanelClose }: Hea
       <Button
         variant="primary"
         type="button"
-        className={layout === 'full' ? 'w-full' : undefined}
+        className={layout === 'full' ? 'w-full max-w-[17.5rem]' : undefined}
         onClick={() => {
           onMobilePanelClose?.()
           void navigate({
@@ -47,7 +47,7 @@ export function HeaderAuthActions({ layout = 'inline', onMobilePanelClose }: Hea
       aria-label="Аккаунт"
       className={cn(
         'inline-grid grid-cols-[1fr_auto_1fr] items-stretch overflow-hidden rounded-sm bg-primary text-bg-section shadow-none',
-        layout === 'full' ? 'w-full' : 'min-w-[7.5rem]',
+        layout === 'full' ? 'w-full max-w-[17.5rem]' : 'min-w-[7.5rem]',
       )}
     >
       <button

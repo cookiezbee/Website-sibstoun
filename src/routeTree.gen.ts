@@ -19,6 +19,8 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSinksTrimsRouteImport } from './routes/products.sinks-trims'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
@@ -70,6 +72,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ProductsSinksTrimsRoute = ProductsSinksTrimsRouteImport.update({
+  id: '/sinks-trims',
+  path: '/sinks-trims',
+  getParentRoute: () => ProductsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,8 +92,10 @@ export interface FileRoutesByFullPath {
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
+  '/products': typeof ProductsRouteWithChildren
   '/terms': typeof TermsRoute
+  '/products/sinks-trims': typeof ProductsSinksTrimsRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,8 +106,9 @@ export interface FileRoutesByTo {
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
   '/terms': typeof TermsRoute
+  '/products/sinks-trims': typeof ProductsSinksTrimsRoute
+  '/products': typeof ProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,8 +120,10 @@ export interface FileRoutesById {
   '/materials': typeof MaterialsRoute
   '/news': typeof NewsRoute
   '/privacy': typeof PrivacyRoute
-  '/products': typeof ProductsRoute
+  '/products': typeof ProductsRouteWithChildren
   '/terms': typeof TermsRoute
+  '/products/sinks-trims': typeof ProductsSinksTrimsRoute
+  '/products/': typeof ProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +138,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/products'
     | '/terms'
+    | '/products/sinks-trims'
+    | '/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,8 +150,9 @@ export interface FileRouteTypes {
     | '/materials'
     | '/news'
     | '/privacy'
-    | '/products'
     | '/terms'
+    | '/products/sinks-trims'
+    | '/products'
   id:
     | '__root__'
     | '/'
@@ -145,6 +165,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/products'
     | '/terms'
+    | '/products/sinks-trims'
+    | '/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,7 +178,7 @@ export interface RootRouteChildren {
   MaterialsRoute: typeof MaterialsRoute
   NewsRoute: typeof NewsRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProductsRoute: typeof ProductsRoute
+  ProductsRoute: typeof ProductsRouteWithChildren
   TermsRoute: typeof TermsRoute
 }
 
@@ -232,8 +254,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
+    }
+    '/products/sinks-trims': {
+      id: '/products/sinks-trims'
+      path: '/sinks-trims'
+      fullPath: '/products/sinks-trims'
+      preLoaderRoute: typeof ProductsSinksTrimsRouteImport
+      parentRoute: typeof ProductsRoute
+    }
   }
 }
+
+interface ProductsRouteChildren {
+  ProductsSinksTrimsRoute: typeof ProductsSinksTrimsRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
+}
+
+const ProductsRouteChildren: ProductsRouteChildren = {
+  ProductsSinksTrimsRoute: ProductsSinksTrimsRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
+}
+
+const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
+  ProductsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -244,7 +294,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaterialsRoute: MaterialsRoute,
   NewsRoute: NewsRoute,
   PrivacyRoute: PrivacyRoute,
-  ProductsRoute: ProductsRoute,
+  ProductsRoute: ProductsRouteWithChildren,
   TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport

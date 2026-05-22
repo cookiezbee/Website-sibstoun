@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { formControlDisabledSurfaceClassName } from '../../lib/formControlDisabledSurface'
 import { cn } from '../../lib/utils'
 import { Button } from './Button'
 
@@ -12,6 +13,8 @@ export type FileInputProps = {
   onChange: (file: File | null) => void
   helperText?: string
   error?: string
+  buttonText?: string
+  statusText?: string
 }
 
 export function FileInput({
@@ -23,11 +26,20 @@ export function FileInput({
   onChange,
   helperText,
   error,
+  buttonText,
+  statusText,
 }: FileInputProps) {
   const inputId = React.useId()
+  const fileInputRef = React.useRef<HTMLInputElement>(null)
+
+  React.useEffect(() => {
+    if (value) return
+    const el = fileInputRef.current
+    if (el) el.value = ''
+  }, [value])
 
   return (
-    <div className="flex flex-col">
+    <div className={cn('flex min-w-0 w-full flex-col', disabled && 'pointer-events-none')}>
       {label ? (
         <label
           htmlFor={inputId}
@@ -42,36 +54,35 @@ export function FileInput({
 
       <div
         className={cn(
-          'w-full py-[10px] px-m bg-transparent border rounded-sm outline-none transition-colors text-body text-text-main',
-          'border-border-main',
+          'w-full min-w-0 rounded-sm border border-border-main bg-transparent px-m py-s text-body text-text-main outline-none transition-[color,background-color,border-color,opacity]',
           'focus-within:border-border-focus',
           error && 'border-error focus-within:border-error',
-          disabled && 'opacity-70',
+          disabled && formControlDisabledSurfaceClassName,
         )}
       >
-        <div className="flex items-center justify-between gap-m">
+        <div className="flex min-h-10 flex-nowrap items-center justify-between gap-m">
           <Button
-            variant="secondary"
+            variant="ghost"
             type="button"
             disabled={disabled}
             onClick={() => {
-              const el = document.getElementById(inputId) as HTMLInputElement | null
-              el?.click()
+              fileInputRef.current?.click()
             }}
-            className="!py-s !px-l"
+            className="!shrink-0 uppercase text-primary hover:bg-disabled/50 !px-l !py-s"
           >
-            Выбери файл
+            {buttonText ?? 'Выбрать файл'}
           </Button>
 
-          <div className="min-w-0 flex-1 text-right">
-            <span className="text-caption text-text-muted truncate block">
-              {value?.name ?? 'Файл не выбран'}
+          <div className="min-w-0 flex-1 overflow-hidden text-right">
+            <span className="block truncate whitespace-nowrap text-caption text-text-muted">
+              {statusText ?? value?.name ?? 'Файл не выбран'}
             </span>
           </div>
         </div>
       </div>
 
       <input
+        ref={fileInputRef}
         id={inputId}
         type="file"
         accept={accept}

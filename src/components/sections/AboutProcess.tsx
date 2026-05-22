@@ -33,7 +33,7 @@ export function AboutProcess() {
       <div className="max-w-full mx-auto px-xxl">
         <h2 className="text-h2 font-bold text-text-main mb-xl">Наш процесс</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl pb-m">
+        <div className="grid grid-cols-2 gap-x-m gap-y-xl min-[540px]:gap-x-xl min-[540px]:gap-y-xl lg:grid-cols-4 pb-m">
           {PROCESS_STEPS.map((step, index) => (
             <ProcessCard key={`process-step-${index}`} step={step} />
           ))}

@@ -5,6 +5,8 @@ import { Route as RootRoute } from './__root'
 import { Button } from '../components/ui/Button'
 import { EyeClosedIcon } from '../components/ui/icons/EyeClosedIcon'
 import { EyeOpenIcon } from '../components/ui/icons/EyeOpenIcon'
+import { iconControlClassName } from '../lib/iconClasses'
+import { cn } from '../lib/utils'
 import { Input } from '../components/ui/Input'
 import { setAccessToken } from '../lib/auth'
 import { safeLoginRedirect } from '../lib/loginRedirect'
@@ -14,7 +16,6 @@ async function messageFromLoginResponse(response: Response): Promise<string> {
   try {
     body = (await response.json()) as { code?: string }
   } catch {
-    // ignore non-JSON
   }
   const code = body?.code
   if (code === 'invalid_credentials') return 'Неверный логин или пароль'
@@ -102,7 +103,7 @@ function LoginPage() {
           </div>
 
           <form
-            className="mt-xl w-full rounded-md border border-border-main bg-bg-section p-xl shadow-card"
+            className="mt-xl w-full max-w-full rounded-md border border-border-main bg-bg-section p-m shadow-card min-[400px]:p-xl"
             onSubmit={onSubmit}
           >
             <Input
@@ -124,14 +125,17 @@ function LoginPage() {
                 suffix={
                   <button
                     type="button"
-                    className="flex items-center justify-center rounded-sm border-0 bg-transparent p-0 text-primary hover:text-primary-hover cursor-pointer"
+                    className={cn(
+                      'flex size-[length:var(--touch-target-icon)] max-h-full max-w-full shrink-0 items-center justify-center rounded-sm border-0 bg-transparent text-primary hover:text-primary-hover cursor-pointer',
+                      'min-[400px]:size-auto min-[400px]:min-h-0 min-[400px]:min-w-0 min-[400px]:p-0',
+                    )}
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                   >
                     {showPassword ? (
-                      <EyeClosedIcon className="shrink-0" />
+                      <EyeClosedIcon className={iconControlClassName} />
                     ) : (
-                      <EyeOpenIcon className="shrink-0" />
+                      <EyeOpenIcon className={iconControlClassName} />
                     )}
                   </button>
                 }

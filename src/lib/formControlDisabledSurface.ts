@@ -1,0 +1,1 @@
+export const formControlDisabledSurfaceClassName = 'cursor-not-allowed opacity-70'
